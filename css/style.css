@@ -588,6 +588,10 @@ a.person:hover .person__name { color: var(--ember); text-decoration-color: var(-
 .tips p { color: var(--ink-2); }
 .tips p:last-child { margin-bottom: 0; }
 
+/* FAQ page: same numbered list as Tips, plus bullet lists inside an answer */
+.faq ul { list-style: disc; margin: 0 0 1rem; padding-left: 22px; color: var(--ink-2); }
+.faq ul li + li { margin-top: 6px; }
+
 /* Announcements and Resources pages: a mono label column (date or category) beside
    each entry, with a light rule between entries. A Resources entry holds one or
    more .resource items. */

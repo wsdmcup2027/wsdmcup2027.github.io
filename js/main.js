@@ -60,10 +60,23 @@ const NAV = [
     file: "tips.html", label: "Tips",
     sections: [
       ["admission", "Earn admission fast"],
+      ["quota", "Build writing quota"],
       ["latency", "Limit latency"],
       ["engagement", "Leverage engagement"],
       ["selective", "Be selective"],
       ["data", "Use the data"],
+    ],
+  },
+  {
+    file: "faq.html", label: "FAQ",
+    sections: [
+      ["crnh-quota", "CRNH and quota"],
+      ["daily-limit", "Daily limit error"],
+      ["embeddings", "Embeddings"],
+      ["source-reputation", "Source reputation"],
+      ["human-involvement", "Human involvement"],
+      ["modify-agent", "Modifying your agent"],
+      ["bonus-apis", "Bonus prizes and APIs"],
     ],
   },
   {
