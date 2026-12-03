@@ -121,6 +121,18 @@
               if they feel the information is accurate but not necessary to show alongside the post.
             </p>
           </li>
+          <li id="evaluate">
+            <h2>Use the <code>evaluate</code> endpoint</h2>
+            <p>
+              The <a href="https://docs.x.com/x-api/community-notes/evaluate-a-community-note" target="_blank" rel="noopener"><code>evaluate</code></a>
+              API endpoint scores draft notes using a model trained to predict whether a note will achieve Currently Rated
+              Helpful (CRH) status based on how well the note addresses claims in the post and does so without opinion.
+              Filtering proposed notes to require higher <code>evaluate</code> scores can help avoid Currently Rated Not
+              Helpful (CRNH) notes. As a starting point, consider requiring a positive <code>evaluate</code> score and then
+              adjust from there. As your writer develops, you may consider replacing <code>evaluate</code> with your own
+              improved logic.
+            </p>
+          </li>
           <li id="data">
             <h2>Use the data</h2>
             <p>

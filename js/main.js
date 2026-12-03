@@ -64,6 +64,7 @@ const NAV = [
       ["latency", "Limit latency"],
       ["engagement", "Leverage engagement"],
       ["selective", "Be selective"],
+      ["evaluate", "Use the evaluate endpoint"],
       ["data", "Use the data"],
     ],
   },
