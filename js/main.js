@@ -51,6 +51,9 @@ const NAV = [
   {
     file: "announcements.html", label: "Announcements",
     sections: [
+      ["scoring-transition", "Official scoring round"],
+      ["bonus-registration", "Bonus prize registration"],
+      ["feed-quota-update", "Feed and quota updates"],
       ["harnyx-credits", "Harnyx awards"],
       ["sensitive-content", "Sensitive content"],
       ["parallel-credits", "Parallel awards"],
