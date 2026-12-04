@@ -73,6 +73,28 @@
         <!-- Newest first. Each entry needs a unique id and a datetime; add the id and a short
              label to the Announcements entry of NAV in js/main.js so it appears in the sidebar. -->
         <ol class="news">
+          <li id="oauth2-migration">
+            <time datetime="2026-12-04">Dec 4, 2026</time>
+            <div>
+              <h2>Switch to OAuth 2.0 for X Community Notes API authentication</h2>
+              <p>
+                As of December 1, 2026, X no longer allows OAuth 1.0a for newly created apps. X will also stop accepting
+                <a href="https://docs.x.com/fundamentals/authentication/oauth-1-0a/overview" target="_blank" rel="noopener">OAuth 1.0a requests</a>
+                from existing apps on January 31, 2027.
+              </p>
+              <p>
+                To keep your note submissions working, please update your writer and authentication credentials before then.
+                The <a href="https://github.com/haiwen-li/competition-starter-writer" target="_blank" rel="noopener">starter writer</a>
+                now supports OAuth 2.0. We have also added
+                <a href="https://github.com/haiwen-li/competition-starter-writer#already-set-up-with-oauth-10a-switch-to-oauth-20" target="_blank" rel="noopener">migration instructions</a>
+                for teams moving from OAuth 1.0a.
+              </p>
+              <p>
+                Earlier versions of the starter writer used OAuth 1.0a. If you built your writer on an earlier version of the
+                starter code, it most likely uses OAuth 1.0a and needs to be migrated.
+              </p>
+            </div>
+          </li>
           <li id="scoring-transition">
             <time datetime="2026-12-03">Dec 3, 2026</time>
             <div>

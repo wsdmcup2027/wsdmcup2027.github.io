@@ -51,6 +51,7 @@ const NAV = [
   {
     file: "announcements.html", label: "Announcements",
     sections: [
+      ["oauth2-migration", "Switch to OAuth 2.0"],
       ["scoring-transition", "Official scoring round"],
       ["bonus-registration", "Bonus prize registration"],
       ["feed-quota-update", "Feed and quota updates"],
