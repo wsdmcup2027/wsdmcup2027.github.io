@@ -49,8 +49,17 @@ const NAV = [
     ],
   },
   {
+    file: "leaderboard.html", label: "Leaderboard",
+    sections: [
+      ["standings", "Standings"],
+      ["method", "How it works"],
+    ],
+  },
+  {
     file: "announcements.html", label: "Announcements",
     sections: [
+      ["leaderboard-launch", "Leaderboard launch"],
+      ["prize-threshold", "Prize threshold"],
       ["oauth2-migration", "Switch to OAuth 2.0"],
       ["scoring-transition", "Official scoring round"],
       ["bonus-registration", "Bonus prize registration"],
@@ -79,6 +88,7 @@ const NAV = [
       ["daily-limit", "Daily limit error"],
       ["embeddings", "Embeddings"],
       ["source-reputation", "Source reputation"],
+      ["non-x-data", "Non-X data"],
       ["human-involvement", "Human involvement"],
       ["modify-agent", "Modifying your agent"],
       ["bonus-apis", "Bonus prizes and APIs"],
@@ -181,6 +191,220 @@ function initTimeline() {
       currentSet = true;
     }
   });
+}
+
+/* Leaderboard: renders data/leaderboard.json (written by scripts/leaderboard.py)
+   into the full tables on leaderboard.html and the top-5 card on the homepage. */
+const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+const BONUS_LABEL = { active: "≤ 50B active parameters", total: "≤ 50B total parameters" };
+// A model under 50B total parameters is also under 50B active, so "total" teams compete
+// for both bonus prizes; "active" teams only for the active-parameter prize.
+const COMPETES = { active: (r) => r.bonus === "active" || r.bonus === "total", total: (r) => r.bonus === "total" };
+
+const TIE_MARK = "†";
+
+const STATUS = (r) => r.status || "ranked"; // older data files have no status: every row was ranked
+const hasStandings = (w) => w.rows.some((r) => STATUS(r) === "ranked");
+const aliasUrl = (alias) => `https://x.com/i/communitynotes/u/${encodeURIComponent(alias)}`;
+
+const TIE_NOTE = `<p class="lb__footnote"><sup class="lb__tie">${TIE_MARK}</sup> Ties will be broken by computing the median
+  <a href="https://communitynotes.x.com/guide/en/under-the-hood/ranking-notes#matrix-factorization" target="_blank" rel="noopener">note intercept</a>
+  from public <a href="https://x.com/i/communitynotes/download-data" target="_blank" rel="noopener">rating data</a>.</p>`;
+
+/* Renders one standings table.
+   limit      show at most this many rows (homepage card)
+   highlight  colour the top three and the leader of each bonus category
+   bonus      "active" | "total" to show only teams competing for that bonus prize
+   Returns "" when the filter leaves nothing to show. */
+function leaderboardTable(rows, { limit = rows.length, highlight = true, bonus = null } = {}) {
+  // Ranked teams (with notes in the round) by the contest rules: most CRH, then fewer
+  // total notes. (The next tie-breaker, median intercept, isn't in the public data.)
+  // Teams equal on both share a rank (1, 2, 2, 4); tied ranks carry a marker that points
+  // at the footnote below the table. Admitted teams without notes follow, sharing the
+  // last rank; teams that did not qualify come last, unranked.
+  const byName = (a, b) => a.name.localeCompare(b.name);
+  const ranked = rows.filter((r) => STATUS(r) === "ranked")
+    .sort((a, b) => b.crh - a.crh || a.total - b.total || byName(a, b));
+  const admitted = rows.filter((r) => STATUS(r) === "admitted").sort(byName);
+  const unadmitted = rows.filter((r) => STATUS(r) === "unadmitted").sort(byName);
+  const all = [...ranked, ...admitted, ...unadmitted];
+
+  // Ranks and ties are always computed over the whole round, so a filtered view keeps
+  // each team's overall position.
+  const tied = (a, b) => a.crh === b.crh && a.total === b.total;
+  const rankOf = new Map();
+  let rank = 0;
+  ranked.forEach((r, i) => { if (i === 0 || !tied(r, ranked[i - 1])) rank = i + 1; rankOf.set(r, rank); });
+  const isTied = (r) => {
+    const i = ranked.indexOf(r);
+    return (i > 0 && tied(r, ranked[i - 1])) || (i < ranked.length - 1 && tied(r, ranked[i + 1]));
+  };
+
+  // The best-placed team competing for each bonus prize, plus anyone tied with it.
+  const leaders = new Set();
+  if (highlight) {
+    for (const b of Object.keys(BONUS_LABEL)) {
+      const first = ranked.find(COMPETES[b]);
+      if (first) ranked.filter((r) => COMPETES[b](r) && tied(r, first)).forEach((r) => leaders.add(r));
+    }
+  }
+
+  const shown = (bonus ? all.filter(COMPETES[bonus]) : all).slice(0, limit);
+  if (!shown.length) return "";
+
+  const num = (v, dash) => (v === null || v === undefined ? (dash ? "–" : "") : v);
+  let anyTie = false;
+
+  const body = shown.map((r) => {
+    const status = STATUS(r);
+    let rankCell = "";
+    if (status === "ranked") {
+      const tie = isTied(r);
+      anyTie ||= tie;
+      rankCell = `${rankOf.get(r)}${tie ? `<sup class="lb__tie" aria-label="tied">${TIE_MARK}</sup>` : ""}`;
+    } else if (status === "admitted") {
+      rankCell = String(ranked.length + 1);
+    }
+    // The alias, under the name, links to the writer's Community Notes profile.
+    const name = escHtml(r.name);
+    // Teams that didn't qualify are shown without their alias.
+    const alias = r.alias && status !== "unadmitted"
+      ? `<a class="lb__alias" href="${aliasUrl(r.alias)}" target="_blank" rel="noopener" title="See this team's notes on Community Notes">${escHtml(r.alias)}</a>`
+      : "";
+    const tags =
+      (BONUS_LABEL[r.bonus] ? ` <span class="lb__bonus lb__bonus--${r.bonus}" title="Competing for the ${BONUS_LABEL[r.bonus]} bonus prize">${BONUS_LABEL[r.bonus]}</span>` : "") +
+      (status === "unadmitted" ? ` <span class="lb__tag" title="This team's writer hasn't earned admission yet">Not Yet Qualified</span>` : "");
+    const classes = [
+      highlight && status === "ranked" && rankOf.get(r) <= 3 && r.crh > 0 && "is-top",
+      leaders.has(r) && "is-bonus-leader",
+      status !== "ranked" && `is-${status}`,
+    ].filter(Boolean);
+    const dash = status === "admitted";
+    return `
+      <tr${classes.length ? ` class="${classes.join(" ")}"` : ""}>
+        <td class="lb__rank">${rankCell}</td>
+        <td class="lb__name">${name}${tags}${alias}</td>
+        <td class="lb__num lb__num--crh">${num(r.crh, dash)}</td>
+        <td class="lb__num">${num(r.crnh, dash)}</td>
+        <td class="lb__num">${num(r.total, false)}</td>
+      </tr>`;
+  }).join("");
+  return `
+    <table class="lb__table">
+      <thead>
+        <tr>
+          <th class="lb__rank" scope="col">#</th>
+          <th scope="col">Team</th>
+          <th class="lb__num" scope="col"><abbr title="Currently Rated Helpful">CRH</abbr></th>
+          <th class="lb__num" scope="col"><abbr title="Currently Rated Not Helpful">CRNH</abbr></th>
+          <th class="lb__num" scope="col">Total</th>
+        </tr>
+      </thead>
+      <tbody>${body}</tbody>
+    </table>${anyTie ? TIE_NOTE : ""}`;
+}
+
+async function initLeaderboard() {
+  const tabs = document.getElementById("lb-tabs");
+  const widget = document.getElementById("lb-widget");
+  if (!tabs && !widget) return;
+
+  // The public site's daily job keeps its data/leaderboard.json current. Other copies
+  // of the site (staging, local previews) prefer that live copy and fall back to the
+  // snapshot bundled with them.
+  const load = async (url) => {
+    const res = await fetch(url, { cache: "no-cache" });
+    if (!res.ok) throw new Error(res.status);
+    return res.json();
+  };
+  let data;
+  try {
+    data = /(^|\.)noteagents\.org$/.test(location.hostname)
+      ? await load("data/leaderboard.json")
+      : await load("https://noteagents.org/data/leaderboard.json").catch(() => load("data/leaderboard.json"));
+  } catch {
+    const box = document.getElementById("lb-table");
+    if (box) box.innerHTML = `<p class="lb-empty">The leaderboard could not be loaded. Please try again later.</p>`;
+    return; // the homepage card stays hidden
+  }
+
+  if (data.demo) {
+    const banner = document.getElementById("lb-banner");
+    if (banner) {
+      banner.textContent = "Preview: team names are placeholders, and the teams shown are all AI writers admitted since November 1.";
+      banner.hidden = false;
+    }
+  }
+
+  // Homepage card: the latest round with standings, top 5.
+  if (widget) {
+    const w = [...data.windows].reverse().find(hasStandings);
+    if (w) {
+      widget.querySelector(".lb-widget__round").textContent = `${w.label} · Data through ${fmt(data.dataThrough || data.dataDate)}${data.demo ? " · Preview" : ""}`;
+      widget.querySelector(".lb-widget__table").innerHTML = leaderboardTable(w.rows.filter((r) => STATUS(r) === "ranked"), { limit: 5 });
+      widget.hidden = false;
+    }
+  }
+
+  // Leaderboard page: one table, with a tab per round above it.
+  if (!tabs) return;
+  const meta = document.getElementById("lb-meta");
+  const box = document.getElementById("lb-table");
+  const filters = document.getElementById("lb-filters");
+  const byHash = () => data.windows.find((w) => `#${w.id}` === location.hash);
+  let current = null;        // the round on screen
+  let bonusFilter = null;    // null = all teams, else "active" | "total"
+
+  const show = (w) => {
+    current = w;
+    tabs.querySelectorAll(".lb-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.window === w.id)));
+
+    // Rounds with a start date show their note window; the qualifying round (all notes
+    // so far) shows only how recent the data is.
+    const through = `Data through ${fmt(data.dataThrough || data.dataDate)}`;
+    meta.textContent = w.start ? `Notes written ${fmt(w.start)} – ${fmt(w.end)} · ${through}` : through;
+
+    if (!hasStandings(w)) {
+      const begun = !w.start || new Date(w.start + "T00:00:00") <= today();
+      box.innerHTML = `<p class="lb-empty">${begun
+        ? "No notes from this round in the public data yet. Check back in a day or two."
+        : `This round begins ${fmt(w.start)}. Standings appear here once its notes reach the public data.`}</p>`;
+      return;
+    }
+    box.innerHTML = leaderboardTable(w.rows, { bonus: bonusFilter })
+      || `<p class="lb-empty">No teams competing for the ${BONUS_LABEL[bonusFilter]} bonus prize in this round yet.</p>`;
+  };
+
+  // Filter: all teams, or only those competing for one of the bonus prizes.
+  if (filters) {
+    filters.addEventListener("click", (e) => {
+      const btn = e.target.closest(".lb-filter");
+      if (!btn) return;
+      bonusFilter = btn.dataset.bonus || null;
+      filters.querySelectorAll(".lb-filter").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      if (current) show(current);
+    });
+  }
+
+  tabs.innerHTML = data.windows
+    .map((w) => `<button class="lb-tab" type="button" role="tab" data-window="${w.id}" aria-selected="false">${escHtml(w.label)}</button>`)
+    .join("");
+  tabs.addEventListener("click", (e) => {
+    const btn = e.target.closest(".lb-tab");
+    if (!btn) return;
+    history.replaceState(null, "", `#${btn.dataset.window}`);
+    show(data.windows.find((w) => w.id === btn.dataset.window));
+  });
+  window.addEventListener("hashchange", () => { const w = byHash(); if (w) show(w); });
+
+  // Open on the round named in the URL, else the latest round with standings, else the
+  // round that is currently running.
+  const latest = [...data.windows].reverse();
+  show(byHash()
+    || latest.find(hasStandings)
+    || latest.find((w) => !w.start || new Date(w.start + "T00:00:00") <= today())
+    || data.windows[0]);
 }
 
 /* Navigation tree (sidebar and mobile menu), rendered from NAV */
@@ -307,6 +531,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initOrganizers();
   initContact();
   initTimeline();
+  initLeaderboard();
   initSidebar();
   initScrollSpy();
   initMobileNav();

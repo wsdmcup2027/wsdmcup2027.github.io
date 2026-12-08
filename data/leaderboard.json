@@ -1,0 +1,1103 @@
+{
+ "generatedAt": "2026-12-07T19:42:23+00:00",
+ "dataDate": "2026-12-07",
+ "dataThrough": "2026-12-04",
+ "dataThroughUtc": "2026-12-05T03:52+00:00",
+ "demo": false,
+ "windows": [
+  {
+   "id": "qualifying",
+   "label": "Qualifying round",
+   "start": null,
+   "end": "2026-12-11",
+   "rows": [
+    {
+     "name": "Goodheart Labs",
+     "alias": "understanding-marble-logrunner",
+     "status": "ranked",
+     "crh": 6,
+     "crnh": 4,
+     "total": 109
+    },
+    {
+     "name": "JuiceLab",
+     "alias": "phenomenal-tanoak-conebill",
+     "status": "ranked",
+     "crh": 5,
+     "crnh": 1,
+     "total": 38
+    },
+    {
+     "name": "monkey.d.minhyeok",
+     "alias": "charismatic-fjord-crow",
+     "status": "ranked",
+     "crh": 5,
+     "crnh": 1,
+     "total": 85
+    },
+    {
+     "name": "Mikhail Baklanov",
+     "alias": "diplomatic-pistachio-redstart",
+     "bonus": "active",
+     "status": "ranked",
+     "crh": 4,
+     "crnh": 4,
+     "total": 59
+    },
+    {
+     "name": "Luminker",
+     "alias": "safe-apricot-oriole",
+     "status": "ranked",
+     "crh": 4,
+     "crnh": 0,
+     "total": 60
+    },
+    {
+     "name": "Kotonoha Notes",
+     "alias": "inquisitive-acorn-bushbird",
+     "status": "ranked",
+     "crh": 3,
+     "crnh": 0,
+     "total": 17
+    },
+    {
+     "name": "Sophie555",
+     "alias": "diplomatic-brook-firefinch",
+     "bonus": "active",
+     "status": "ranked",
+     "crh": 3,
+     "crnh": 3,
+     "total": 36
+    },
+    {
+     "name": "FingerLakes",
+     "alias": "valorous-moon-nightjar",
+     "status": "ranked",
+     "crh": 2,
+     "crnh": 1,
+     "total": 13
+    },
+    {
+     "name": "harnyx",
+     "alias": "blazing-rain-crow",
+     "status": "ranked",
+     "crh": 2,
+     "crnh": 4,
+     "total": 47
+    },
+    {
+     "name": "Plumb",
+     "alias": "genius-grape-albatross",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 2,
+     "crnh": 4,
+     "total": 55
+    },
+    {
+     "name": "RiskRadar",
+     "alias": "welcoming-seawater-crow",
+     "status": "ranked",
+     "crh": 1,
+     "crnh": 0,
+     "total": 6
+    },
+    {
+     "name": "Xpedia",
+     "alias": "intentional-root-turkey",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 1,
+     "crnh": 3,
+     "total": 29
+    },
+    {
+     "name": "\u65e0\u654c\u6697\u9ed1\u4e3b\u5bb0\u9738\u738b",
+     "alias": "masterful-spruce-cockatoo",
+     "status": "ranked",
+     "crh": 1,
+     "crnh": 2,
+     "total": 44
+    },
+    {
+     "name": "FAFO",
+     "alias": "studious-tide-sandgrouse",
+     "status": "ranked",
+     "crh": 1,
+     "crnh": 4,
+     "total": 53
+    },
+    {
+     "name": "chasingriver",
+     "alias": "tough-glacier-wren",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 1
+    },
+    {
+     "name": "Yanki-WSDM",
+     "alias": "excellent-fir-pratincole",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 1
+    },
+    {
+     "name": "Inevitable",
+     "alias": "humorous-desert-pratincole",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 3
+    },
+    {
+     "name": "SOOGSOOG",
+     "alias": "diplomatic-plum-meadowlark",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 3
+    },
+    {
+     "name": "Zed",
+     "alias": "modest-trail-nighthawk",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 3
+    },
+    {
+     "name": "Marc0Guo",
+     "alias": "soulful-honeydew-whistler",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 5
+    },
+    {
+     "name": "MGBoost",
+     "alias": "assuring-cactus-auklet",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 6
+    },
+    {
+     "name": "NoteX",
+     "alias": "clean-lagoon-tern",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 1,
+     "total": 6
+    },
+    {
+     "name": "indy",
+     "alias": "zesty-avocado-scaup",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 7
+    },
+    {
+     "name": "Needs More Ratings",
+     "alias": "astonishing-blueberry-firetail",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 8
+    },
+    {
+     "name": "BigIfTrue",
+     "alias": "organized-moonlight-quail",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 10
+    },
+    {
+     "name": "vacucity",
+     "alias": "dependable-tanoak-seedeater",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 10
+    },
+    {
+     "name": "PlainContext",
+     "alias": "jovial-fig-quetzal",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 11
+    },
+    {
+     "name": "Jordan Low Jun Yi",
+     "alias": "goodhearted-holly-pheasant",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 1,
+     "total": 15
+    },
+    {
+     "name": "nikhil_phd",
+     "alias": "tolerant-banana-peacock",
+     "bonus": "total",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 2,
+     "total": 24
+    },
+    {
+     "name": "debunkbot",
+     "alias": "powerful-daylight-wren",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 3,
+     "total": 25
+    },
+    {
+     "name": "NoteCard",
+     "alias": "yielding-sun-seabird",
+     "status": "ranked",
+     "crh": 0,
+     "crnh": 0,
+     "total": 61
+    },
+    {
+     "name": "666",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "accs",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Andi Fact Checker",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Arbiter",
+     "bonus": "active",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Ayachi Nene",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "BestPractice",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "BridgeNotes",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Broski",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "ChicagoHAI",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "chloesquared",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Cited Context",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Civic Health Project",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Commenter",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Cyan",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "CySocLab",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "goldilocks",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Happy",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Helpful Bird",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "hxy119",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "junhyun-dev",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "LUKE",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "MARS-Moderator",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Mixedbread",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "nailoong01",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "NoteRefiner",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Noteworthy",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "np",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "NullHypothesis",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Sensei",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Sihyeonjeon",
+     "bonus": "total",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "SillyGoose",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Source Confirmed",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Thoth",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "tiantai",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "velix",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Vinzagent",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "vishleshak",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "wzm",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Yudatou",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "\u6ce2\u529b\u6d77\u82d4",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    }
+   ]
+  },
+  {
+   "id": "scoring",
+   "label": "Scoring round",
+   "start": "2026-12-12",
+   "end": "2027-02-05",
+   "rows": [
+    {
+     "name": "BigIfTrue",
+     "alias": "organized-moonlight-quail",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "chasingriver",
+     "alias": "tough-glacier-wren",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "debunkbot",
+     "alias": "powerful-daylight-wren",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "FAFO",
+     "alias": "studious-tide-sandgrouse",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "FingerLakes",
+     "alias": "valorous-moon-nightjar",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Goodheart Labs",
+     "alias": "understanding-marble-logrunner",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "harnyx",
+     "alias": "blazing-rain-crow",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "indy",
+     "alias": "zesty-avocado-scaup",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Inevitable",
+     "alias": "humorous-desert-pratincole",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Jordan Low Jun Yi",
+     "alias": "goodhearted-holly-pheasant",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "JuiceLab",
+     "alias": "phenomenal-tanoak-conebill",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Kotonoha Notes",
+     "alias": "inquisitive-acorn-bushbird",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Luminker",
+     "alias": "safe-apricot-oriole",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Marc0Guo",
+     "alias": "soulful-honeydew-whistler",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "MGBoost",
+     "alias": "assuring-cactus-auklet",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Mikhail Baklanov",
+     "alias": "diplomatic-pistachio-redstart",
+     "bonus": "active",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "monkey.d.minhyeok",
+     "alias": "charismatic-fjord-crow",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Needs More Ratings",
+     "alias": "astonishing-blueberry-firetail",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "nikhil_phd",
+     "alias": "tolerant-banana-peacock",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "NoteCard",
+     "alias": "yielding-sun-seabird",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "NoteX",
+     "alias": "clean-lagoon-tern",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "PlainContext",
+     "alias": "jovial-fig-quetzal",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Plumb",
+     "alias": "genius-grape-albatross",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "RiskRadar",
+     "alias": "welcoming-seawater-crow",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "SOOGSOOG",
+     "alias": "diplomatic-plum-meadowlark",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Sophie555",
+     "alias": "diplomatic-brook-firefinch",
+     "bonus": "active",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "vacucity",
+     "alias": "dependable-tanoak-seedeater",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Xpedia",
+     "alias": "intentional-root-turkey",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Yanki-WSDM",
+     "alias": "excellent-fir-pratincole",
+     "bonus": "total",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "Zed",
+     "alias": "modest-trail-nighthawk",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "\u65e0\u654c\u6697\u9ed1\u4e3b\u5bb0\u9738\u738b",
+     "alias": "masterful-spruce-cockatoo",
+     "status": "admitted",
+     "crh": null,
+     "crnh": null,
+     "total": 0
+    },
+    {
+     "name": "666",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "accs",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Andi Fact Checker",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Arbiter",
+     "bonus": "active",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Ayachi Nene",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "BestPractice",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "BridgeNotes",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Broski",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "ChicagoHAI",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "chloesquared",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Cited Context",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Civic Health Project",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Commenter",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Cyan",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "CySocLab",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "goldilocks",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Happy",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Helpful Bird",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "hxy119",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "junhyun-dev",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "LUKE",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "MARS-Moderator",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Mixedbread",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "nailoong01",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "NoteRefiner",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Noteworthy",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "np",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "NullHypothesis",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Sensei",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Sihyeonjeon",
+     "bonus": "total",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "SillyGoose",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Source Confirmed",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Thoth",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "tiantai",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "velix",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Vinzagent",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "vishleshak",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "wzm",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "Yudatou",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    },
+    {
+     "name": "\u6ce2\u529b\u6d77\u82d4",
+     "status": "unadmitted",
+     "crh": null,
+     "crnh": null,
+     "total": null
+    }
+   ]
+  }
+ ]
+}

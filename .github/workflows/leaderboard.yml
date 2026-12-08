@@ -1,0 +1,56 @@
+# Daily leaderboard refresh for the public site (noteagents.org).
+#
+# Lives in the public repo. The source copy is public/.github/workflows/leaderboard.yml
+# in the private wsdm-cup-website repo; build.js copies it into dist/.
+#
+# Downloads the latest public Community Notes note status history, counts each
+# team's CRH / CRNH / total notes and commits data/leaderboard.json. The push
+# republishes the site on GitHub Pages.
+#
+# Required repo secret: LEADERBOARD_TEAMS, the CSV from scripts/make_teams.py
+# (participant_id,name,bonus). It never leaves the runner; the job logs only counts.
+name: Leaderboard
+
+on:
+  schedule:
+    - cron: "0 18 * * *"   # daily, 18:00 UTC; the day's public data is usually out by then
+  workflow_dispatch:        # "Run workflow" button for a manual refresh
+
+permissions:
+  contents: write
+
+concurrency:
+  group: leaderboard
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build leaderboard
+        env:
+          LEADERBOARD_TEAMS: ${{ secrets.LEADERBOARD_TEAMS }}
+        run: |
+          if [ -z "$LEADERBOARD_TEAMS" ]; then
+            echo "::error::The LEADERBOARD_TEAMS secret is not set"
+            exit 1
+          fi
+          printf '%s\n' "$LEADERBOARD_TEAMS" > "$RUNNER_TEMP/teams.csv"
+          python3 scripts/leaderboard.py --mapping "$RUNNER_TEMP/teams.csv"
+          rm -f "$RUNNER_TEMP/teams.csv"
+
+      - name: Commit if changed
+        run: |
+          git add data/leaderboard.json
+          if git diff --cached --quiet; then
+            echo "No change"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update leaderboard ($(jq -r .dataDate data/leaderboard.json) data)"
+          git pull --rebase
+          git push

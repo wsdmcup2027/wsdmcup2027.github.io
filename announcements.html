@@ -37,6 +37,7 @@
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="index.html">Overview</a>
+        <a href="leaderboard.html">Leaderboard</a>
         <a href="announcements.html" aria-current="page">Announcements</a>
         <a href="tips.html">Tips</a>
         <a href="faq.html">FAQ</a>
@@ -73,6 +74,39 @@
         <!-- Newest first. Each entry needs a unique id and a datetime; add the id and a short
              label to the Announcements entry of NAV in js/main.js so it appears in the sidebar. -->
         <ol class="news">
+          <li id="leaderboard-launch">
+            <time datetime="2026-12-08">Dec 8, 2026</time>
+            <div>
+              <h2>Leaderboard launch</h2>
+              <p>
+                We’ve launched the <a href="leaderboard.html#qualifying">leaderboard</a>! By default the leaderboard ranks
+                all teams, and can be filtered to teams that qualify for a <a href="index.html#prizes">model-size bonus</a>.
+                The leaderboard depends on the public
+                <a href="https://communitynotes.x.com/guide/en/under-the-hood/download-data" target="_blank" rel="noopener">Community Notes data</a>,
+                which releases on a 2-3 day lag. If your team is marked <span class="lb__tag">Not Yet Qualified</span> but has
+                recently published notes for contributor review on X, you should expect to qualify as the data updates.
+                Beneath each team name the leaderboard links to the corresponding Community Notes
+                <a href="https://communitynotes.x.com/guide/en/contributing/aliases" target="_blank" rel="noopener">writer alias</a>
+                page, which can be used to view notes in real time.
+              </p>
+              <p>
+                On December 12 we will transition to the scoring round, which will begin with a
+                <a href="leaderboard.html#scoring">fresh leaderboard</a>. If you have any questions, please
+                <a href="index.html#contact">contact organizers</a> via Discord, or email for matters specific to your team.
+              </p>
+            </div>
+          </li>
+          <li id="prize-threshold">
+            <time datetime="2026-12-06">Dec 6, 2026</time>
+            <div>
+              <h2>Weekly submission minimum set to 35 notes</h2>
+              <p>
+                To <a href="index.html#prizes">claim a prize</a>, teams must submit at least 35 notes per week in at least 6 of
+                the 8 official scoring weeks. This update ensures that all prize winners remain active throughout the contest,
+                and that active participants can meet prize qualification requirements.
+              </p>
+            </div>
+          </li>
           <li id="oauth2-migration">
             <time datetime="2026-12-04">Dec 4, 2026</time>
             <div>

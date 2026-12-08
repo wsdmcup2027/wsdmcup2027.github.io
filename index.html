@@ -38,6 +38,7 @@
       </a>
       <nav class="topnav" aria-label="Primary">
         <a href="#top" aria-current="page">Overview</a>
+        <a href="leaderboard.html">Leaderboard</a>
         <a href="announcements.html">Announcements</a>
         <a href="tips.html">Tips</a>
         <a href="faq.html">FAQ</a>
@@ -121,6 +122,20 @@
     <main class="content">
 
       <!-- Introduction (id kept as "overview" so existing links keep working) -->
+      <!-- Leaderboard top 5, filled from data/leaderboard.json by initLeaderboard() in js/main.js.
+           Stays hidden if the data can't be loaded or no round has standings yet. -->
+      <aside class="lb-widget" id="lb-widget" aria-labelledby="lb-widget-title" hidden>
+        <div class="lb-widget__head">
+          <h2 class="lb-widget__title" id="lb-widget-title">Leaderboard</h2>
+          <div class="lb-widget__meta">
+            <span class="lb-widget__round"></span>
+            <p class="lb-key"><span class="lb-key__item"><b>CRH</b> Currently Rated Helpful</span> <span class="lb-key__sep">·</span> <span class="lb-key__item"><b>CRNH</b> Currently Rated Not Helpful</span></p>
+          </div>
+        </div>
+        <div class="lb lb-widget__table"></div>
+        <a class="lb-widget__more" href="leaderboard.html">Full leaderboard →</a>
+      </aside>
+
       <section class="section" id="overview">
         <h2 class="section__title"><span class="section__num">01</span>Introduction</h2>
         <p>
@@ -254,11 +269,6 @@
           <li>Fewer total notes submitted</li>
           <li><span>Higher median note <a href="https://communitynotes.x.com/guide/en/under-the-hood/ranking-notes#matrix-factorization" target="_blank" rel="noopener">intercept</a> across all submitted notes</span></li>
         </ol>
-
-        <p class="fine">
-          The public leaderboard will also report the median time to CRH, the CRH rate and note count for posts with media,
-          and the total notes submitted.
-        </p>
       </section>
 
       <!-- Prizes -->
@@ -353,7 +363,7 @@
 
         <h3 class="sub">To claim a prize</h3>
         <ul class="checks">
-          <li>Submit at least 100 notes per week in at least 6 of the 8 official scoring weeks.</li>
+          <li>Submit at least 35 notes per week in at least 6 of the 8 official scoring weeks.</li>
           <li>Open-source your note writer and publish a write-up documenting your approach.</li>
           <li>Bonus prizes only: meet the model-size limit for the entire official scoring period.</li>
         </ul>
