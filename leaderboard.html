@@ -63,11 +63,6 @@
     <p class="pagehead__lede">
       Team standings, ordered by <a href="index.html#evaluation">evaluation criteria</a>.
     </p>
-    <p class="pagehead__note">
-      Standings based on the
-      <a href="https://communitynotes.x.com/guide/en/under-the-hood/download-data" target="_blank" rel="noopener">Community Notes data</a>,
-      released on a 2-3 day delay.
-    </p>
   </section>
 
   <div class="layout" id="main">
@@ -75,10 +70,9 @@
     <nav class="toc" aria-label="Contents"></nav>
 
     <main class="content">
-      <!-- The round tabs, meta line and table are filled from data/leaderboard.json by
-           initLeaderboard() in js/main.js; scripts/leaderboard.py writes that file.
+      <!-- The round tabs, meta line and table are filled by initLeaderboard() in js/main.js,
+           which joins the round files X publishes with data/teams.csv in the browser.
            #qualifying / #scoring in the URL hash preselect a round. -->
-      <p class="lb-banner" id="lb-banner" hidden></p>
 
       <section class="section" id="standings">
         <div class="lb-tabs" id="lb-tabs" role="tablist" aria-label="Round"></div>
@@ -105,11 +99,7 @@
           <li><span class="lb__bonus lb__bonus--active">≤ 50B active parameters</span> and <span class="lb__bonus lb__bonus--total">≤ 50B total parameters</span> mark teams
             competing for the <a href="index.html#prizes">open-weight bonus prizes</a>.</li>
           <li><span class="lb__tag">Not Yet Qualified</span> indicates teams that registered for the competition but have not
-            yet qualified for the final scoring round. Qualification status is preliminary and may update with future
-            Community Notes data releases.</li>
-          <li>This leaderboard is built daily using the latest
-            <a href="https://x.com/i/communitynotes/download-data" target="_blank" rel="noopener">publicly available Community Notes data</a>
-            and trails live activity on X by a few days.</li>
+            qualified for the final scoring round.</li>
         </ul>
       </section>
     </main>
