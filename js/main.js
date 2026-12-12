@@ -2,9 +2,6 @@
    Site configuration — edit these values as details are finalized.
    ------------------------------------------------------------------ */
 const CONFIG = {
-  registrationUrl: "https://docs.google.com/forms/d/e/1FAIpQLSc8bnyofe-M_1THRGfaNxCTEaXX5Qp74354H_FTJJ0-LSmKpg/viewform?usp=dialog",
-  registrationOpens: "2026-11-11",
-
   contactEmail: "noteagents@googlegroups.com",
 
   // Add channels as they are set up. Each renders as a card above the contact note.
@@ -92,6 +89,7 @@ const NAV = [
       ["human-involvement", "Human involvement"],
       ["modify-agent", "Modifying your agent"],
       ["bonus-apis", "Bonus prizes and APIs"],
+      ["qwen4-35b", "Qwen4-35B-A3B"],
     ],
   },
   {
@@ -115,25 +113,6 @@ const today = () => {
 };
 
 /* Registration buttons */
-function initRegistration() {
-  const live = Boolean(CONFIG.registrationUrl);
-  document.querySelectorAll(".js-register").forEach((el) => {
-    if (live) {
-      el.href = CONFIG.registrationUrl;
-      el.target = "_blank";
-      el.rel = "noopener";
-    }
-  });
-
-  const btn = document.getElementById("register-btn");
-  if (!live && btn) {
-    btn.textContent = `Opens ${fmt(CONFIG.registrationOpens)}`;
-    btn.classList.add("btn--disabled");
-    btn.setAttribute("aria-disabled", "true");
-    btn.addEventListener("click", (e) => e.preventDefault());
-  }
-}
-
 /* Organizers */
 function initOrganizers() {
   const list = document.getElementById("people");
@@ -193,8 +172,32 @@ function initTimeline() {
   });
 }
 
-/* Leaderboard: renders data/leaderboard.json (written by scripts/leaderboard.py)
-   into the full tables on leaderboard.html and the top-5 card on the homepage. */
+/* Leaderboard: assembled in the browser from two sources and rendered into the
+   tables on leaderboard.html and the top-5 card on the homepage.
+
+   1. The round files X publishes at LEADERBOARD_SOURCE: {round}_leaderboard.tsv,
+      refreshed about hourly and already ranked (most CRH, then fewer total notes,
+      then higher median note intercept). Columns: rank, participant_id, crh_notes,
+      crnh_notes, total_notes, median_intercept, note_impressions, alias. The file
+      also lists writers that aren't in the competition; only mapped teams are shown.
+   2. data/teams.csv, the team mapping committed in this repo and edited by hand:
+      participant_id,name,bonus,qualified (bonus: active | total | none; qualified:
+      yes | no). Only qualified teams are ranked; teams that have not qualified are
+      shown as "Not Yet Qualified" without alias or counts, even if a round file
+      lists notes for them. Aliases come only from the round files (any of them). */
+const LEADERBOARD_SOURCE = "https://ton.twimg.com/birdwatch-public-data/wsdm2027"; // sends CORS headers; ton.x.com does not
+const TEAMS_CSV = "data/teams.csv";
+// listAll: the qualifying round lists every team in teams.csv (qualified teams without
+// notes with zero counts, then the teams that have not qualified); the scoring round
+// lists only qualified teams with a note in its file.
+// Tabs appear in this order.
+const ROUNDS = [
+  { id: "scoring", label: "Scoring round", start: "2026-12-12", end: "2027-02-05", listAll: false },
+  { id: "qualifying", label: "Qualifying round", start: null, end: "2026-12-11", listAll: true },
+];
+// The round leaderboard.html opens on (unless the URL hash names one) and the homepage card shows.
+const DEFAULT_ROUND = "scoring";
+
 const escHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 const BONUS_LABEL = { active: "≤ 50B active parameters", total: "≤ 50B total parameters" };
@@ -202,15 +205,120 @@ const BONUS_LABEL = { active: "≤ 50B active parameters", total: "≤ 50B total
 // for both bonus prizes; "active" teams only for the active-parameter prize.
 const COMPETES = { active: (r) => r.bonus === "active" || r.bonus === "total", total: (r) => r.bonus === "total" };
 
-const TIE_MARK = "†";
-
-const STATUS = (r) => r.status || "ranked"; // older data files have no status: every row was ranked
+// Row status: "ranked" (qualified, with notes in the round), "qualified" (qualified but
+// no notes in this round yet) or "unqualified" (registered, has not qualified).
+const STATUS = (r) => r.status;
 const hasStandings = (w) => w.rows.some((r) => STATUS(r) === "ranked");
 const aliasUrl = (alias) => `https://x.com/i/communitynotes/u/${encodeURIComponent(alias)}`;
 
-const TIE_NOTE = `<p class="lb__footnote"><sup class="lb__tie">${TIE_MARK}</sup> Ties will be broken by computing the median
-  <a href="https://communitynotes.x.com/guide/en/under-the-hood/ranking-notes#matrix-factorization" target="_blank" rel="noopener">note intercept</a>
-  from public <a href="https://x.com/i/communitynotes/download-data" target="_blank" rel="noopener">rating data</a>.</p>`;
+// "Dec 9, 3:02 PM PST": when the round file was last refreshed, in the viewer's time zone.
+const fmtUpdated = (iso) =>
+  new Date(iso).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
+const updatedLine = (data, w) => `Updated ${fmtUpdated(w.updatedAt || data.updatedAt)}`;
+
+/* Parses a delimited text file with a header row into objects. TSV cells are taken as
+   is; CSV cells may be double-quoted (names can contain commas), with "" for a quote. */
+function parseTable(text, sep) {
+  const rows = [];
+  let row = [], cell = "", quoted = false;
+  const endCell = () => { row.push(cell); cell = ""; };
+  const endRow = () => { endCell(); if (row.some((c) => c !== "")) rows.push(row); row = []; };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; }
+      else if (c === '"') quoted = false;
+      else cell += c;
+    } else if (c === '"' && sep === "," && cell === "") quoted = true;
+    else if (c === sep) endCell();
+    else if (c === "\n") endRow();
+    else if (c !== "\r") cell += c;
+  }
+  if (cell !== "" || row.length) endRow();
+  const header = (rows.shift() || []).map((h) => h.trim());
+  return rows.map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? "").trim()])));
+}
+
+const num = (v) => (v === "" || v === undefined ? 0 : Math.trunc(Number(v)) || 0);
+const yes = (v) => /^(y|yes|true|1)$/i.test(v || "");
+
+/* Joins one round's file with the team mapping into the rows the tables render. */
+function buildRound(round, teams, src, modified, aliases) {
+  const teamById = new Map(teams.filter((t) => t.id).map((t) => [t.id, t]));
+  const fileById = new Map(src.map((r) => [r.participant_id.toUpperCase(), r]));
+  const base = (t) => {
+    const alias = t.qualified ? aliases.get(t.id) : ""; // never shown for unqualified teams
+    return { name: t.name, ...(alias ? { alias } : {}), ...(t.bonus ? { bonus: t.bonus } : {}) };
+  };
+
+  // The file's order is the ranking; keep it, renumbered over qualified teams only.
+  const rows = [], ranked = new Set();
+  for (const r of [...src].sort((a, b) => (num(a.rank) || 1e9) - (num(b.rank) || 1e9))) {
+    const t = teamById.get(r.participant_id.toUpperCase());
+    if (t && t.qualified && num(r.total_notes) && !ranked.has(t)) {
+      ranked.add(t);
+      rows.push({ ...base(t), status: "ranked", rank: rows.length + 1,
+                  crh: num(r.crh_notes), crnh: num(r.crnh_notes), total: num(r.total_notes) });
+    }
+  }
+  for (const t of round.listAll ? teams : []) {
+    if (ranked.has(t)) continue;
+    rows.push(t.qualified
+      ? { ...base(t), status: "qualified", crh: 0, crnh: 0, total: 0 } // no notes in this round (yet)
+      : { ...base(t), status: "unqualified", crh: null, crnh: null, total: null });
+  }
+
+  // Round totals over the qualified teams the file lists, including those with no notes.
+  const mine = [...teamById.values()].filter((t) => t.qualified && fileById.has(t.id)).map((t) => fileById.get(t.id));
+  const totals = { crh: mine.reduce((s, r) => s + num(r.crh_notes), 0),
+                   impressions: mine.reduce((s, r) => s + num(r.note_impressions), 0) };
+  return { ...round, updatedAt: modified ? new Date(modified).toISOString() : null, totals, rows };
+}
+
+/* X's CDN (ton.twimg.com) keeps these files for days and ignores query strings and
+   Cache-Control, but it keys its cache on the raw path and the origin decodes
+   percent-encoded letters, so spelling the file name with a different encoding every
+   few minutes reaches a fresh copy. Browsers send such encodings unchanged. The first
+   letter is always encoded so the plain, possibly stale, URL is never requested. */
+function freshUrl(file) {
+  const bucket = Math.floor(Date.now() / 300000); // a new spelling every 5 minutes
+  const [name, ext] = file.split(".");
+  let bit = 0;
+  const spelled = [...name].map((c) => {
+    if (!/[a-z]/.test(c)) return c;
+    const encode = bit === 0 || (bucket >> bit) & 1;
+    bit++;
+    return encode ? "%" + c.charCodeAt(0).toString(16).toUpperCase() : c;
+  }).join("");
+  return `${LEADERBOARD_SOURCE}/${spelled}.${ext}`;
+}
+
+/* Fetches the mapping and the round files and returns
+   { updatedAt, windows: [{ id, label, start, end, updatedAt, totals, rows }] }. */
+async function loadLeaderboard() {
+  const get = async (url, optional) => {
+    const res = await fetch(url, { cache: "no-store" });
+    if (optional && (res.status === 404 || res.status === 403)) return null; // round not published yet
+    if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
+    return { text: await res.text(), modified: res.headers.get("Last-Modified") };
+  };
+  const [mapping, ...files] = await Promise.all([
+    get(TEAMS_CSV),
+    ...ROUNDS.map((r) => get(freshUrl(`${r.id}_leaderboard.tsv`), true)),
+  ]);
+  const teams = parseTable(mapping.text, ",")
+    .filter((r) => r.name)
+    .map((r) => ({ id: (r.participant_id || "").toUpperCase(), name: r.name,
+                   bonus: ["active", "total"].includes(r.bonus) ? r.bonus : "", qualified: yes(r.qualified) }));
+  const parsed = files.map((f) => (f ? parseTable(f.text, "\t") : []));
+  // A writer's alias is the same in every round file, so take it from whichever file has it.
+  const aliases = new Map();
+  for (const r of parsed.flat()) if (r.alias) aliases.set(r.participant_id.toUpperCase(), r.alias);
+  const windows = ROUNDS.map((r, i) => buildRound(r, teams, parsed[i], files[i]?.modified, aliases));
+  const dates = windows.map((w) => w.updatedAt).filter(Boolean).sort();
+  return { updatedAt: dates[dates.length - 1] || null, windows };
+}
+
 
 /* Renders one standings table.
    limit      show at most this many rows (homepage card)
@@ -218,76 +326,56 @@ const TIE_NOTE = `<p class="lb__footnote"><sup class="lb__tie">${TIE_MARK}</sup>
    bonus      "active" | "total" to show only teams competing for that bonus prize
    Returns "" when the filter leaves nothing to show. */
 function leaderboardTable(rows, { limit = rows.length, highlight = true, bonus = null } = {}) {
-  // Ranked teams (with notes in the round) by the contest rules: most CRH, then fewer
-  // total notes. (The next tie-breaker, median intercept, isn't in the public data.)
-  // Teams equal on both share a rank (1, 2, 2, 4); tied ranks carry a marker that points
-  // at the footnote below the table. Admitted teams without notes follow, sharing the
-  // last rank; teams that did not qualify come last, unranked.
+  // Ranked teams (qualified, with notes in the round) come with their rank from the
+  // round's leaderboard file (most CRH, then fewer total notes, then median note
+  // intercept). Qualified teams without notes follow with zero counts, then the teams
+  // that have not qualified, without counts; the numbering continues through both.
   const byName = (a, b) => a.name.localeCompare(b.name);
   const ranked = rows.filter((r) => STATUS(r) === "ranked")
-    .sort((a, b) => b.crh - a.crh || a.total - b.total || byName(a, b));
-  const admitted = rows.filter((r) => STATUS(r) === "admitted").sort(byName);
-  const unadmitted = rows.filter((r) => STATUS(r) === "unadmitted").sort(byName);
-  const all = [...ranked, ...admitted, ...unadmitted];
+    .sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || b.crh - a.crh || a.total - b.total || byName(a, b));
+  const qualified = rows.filter((r) => STATUS(r) === "qualified").sort(byName);
+  const unqualified = rows.filter((r) => STATUS(r) === "unqualified").sort(byName);
+  const all = [...ranked, ...qualified, ...unqualified];
 
-  // Ranks and ties are always computed over the whole round, so a filtered view keeps
-  // each team's overall position.
-  const tied = (a, b) => a.crh === b.crh && a.total === b.total;
-  const rankOf = new Map();
-  let rank = 0;
-  ranked.forEach((r, i) => { if (i === 0 || !tied(r, ranked[i - 1])) rank = i + 1; rankOf.set(r, rank); });
-  const isTied = (r) => {
-    const i = ranked.indexOf(r);
-    return (i > 0 && tied(r, ranked[i - 1])) || (i < ranked.length - 1 && tied(r, ranked[i + 1]));
-  };
+  // Positions are over the whole round, so a filtered view keeps each team's number.
+  const rankOf = new Map(all.map((r, i) => [r, i + 1]));
 
-  // The best-placed team competing for each bonus prize, plus anyone tied with it.
+  // The best-placed team competing for each bonus prize.
   const leaders = new Set();
   if (highlight) {
     for (const b of Object.keys(BONUS_LABEL)) {
       const first = ranked.find(COMPETES[b]);
-      if (first) ranked.filter((r) => COMPETES[b](r) && tied(r, first)).forEach((r) => leaders.add(r));
+      if (first) leaders.add(first);
     }
   }
 
   const shown = (bonus ? all.filter(COMPETES[bonus]) : all).slice(0, limit);
   if (!shown.length) return "";
 
-  const num = (v, dash) => (v === null || v === undefined ? (dash ? "–" : "") : v);
-  let anyTie = false;
+  const cell = (v) => (v === null || v === undefined ? "" : v); // unqualified teams show no counts
 
   const body = shown.map((r) => {
     const status = STATUS(r);
-    let rankCell = "";
-    if (status === "ranked") {
-      const tie = isTied(r);
-      anyTie ||= tie;
-      rankCell = `${rankOf.get(r)}${tie ? `<sup class="lb__tie" aria-label="tied">${TIE_MARK}</sup>` : ""}`;
-    } else if (status === "admitted") {
-      rankCell = String(ranked.length + 1);
-    }
     // The alias, under the name, links to the writer's Community Notes profile.
     const name = escHtml(r.name);
-    // Teams that didn't qualify are shown without their alias.
-    const alias = r.alias && status !== "unadmitted"
+    const alias = r.alias
       ? `<a class="lb__alias" href="${aliasUrl(r.alias)}" target="_blank" rel="noopener" title="See this team's notes on Community Notes">${escHtml(r.alias)}</a>`
       : "";
     const tags =
       (BONUS_LABEL[r.bonus] ? ` <span class="lb__bonus lb__bonus--${r.bonus}" title="Competing for the ${BONUS_LABEL[r.bonus]} bonus prize">${BONUS_LABEL[r.bonus]}</span>` : "") +
-      (status === "unadmitted" ? ` <span class="lb__tag" title="This team's writer hasn't earned admission yet">Not Yet Qualified</span>` : "");
+      (status === "unqualified" ? ` <span class="lb__tag" title="This team did not qualify for the scoring round">Not Yet Qualified</span>` : "");
     const classes = [
       highlight && status === "ranked" && rankOf.get(r) <= 3 && r.crh > 0 && "is-top",
       leaders.has(r) && "is-bonus-leader",
       status !== "ranked" && `is-${status}`,
     ].filter(Boolean);
-    const dash = status === "admitted";
     return `
       <tr${classes.length ? ` class="${classes.join(" ")}"` : ""}>
-        <td class="lb__rank">${rankCell}</td>
+        <td class="lb__rank">${rankOf.get(r)}</td>
         <td class="lb__name">${name}${tags}${alias}</td>
-        <td class="lb__num lb__num--crh">${num(r.crh, dash)}</td>
-        <td class="lb__num">${num(r.crnh, dash)}</td>
-        <td class="lb__num">${num(r.total, false)}</td>
+        <td class="lb__num lb__num--crh">${cell(r.crh)}</td>
+        <td class="lb__num">${cell(r.crnh)}</td>
+        <td class="lb__num">${cell(r.total)}</td>
       </tr>`;
   }).join("");
   return `
@@ -302,7 +390,7 @@ function leaderboardTable(rows, { limit = rows.length, highlight = true, bonus =
         </tr>
       </thead>
       <tbody>${body}</tbody>
-    </table>${anyTie ? TIE_NOTE : ""}`;
+    </table>`;
 }
 
 async function initLeaderboard() {
@@ -310,38 +398,29 @@ async function initLeaderboard() {
   const widget = document.getElementById("lb-widget");
   if (!tabs && !widget) return;
 
-  // The public site's daily job keeps its data/leaderboard.json current. Other copies
-  // of the site (staging, local previews) prefer that live copy and fall back to the
-  // snapshot bundled with them.
-  const load = async (url) => {
-    const res = await fetch(url, { cache: "no-cache" });
-    if (!res.ok) throw new Error(res.status);
-    return res.json();
-  };
+  // Every copy of the site (public, staging, local) reads the live round files, so
+  // they all show the same standings. Loading fails from file:// (fetch needs http).
   let data;
   try {
-    data = /(^|\.)noteagents\.org$/.test(location.hostname)
-      ? await load("data/leaderboard.json")
-      : await load("https://noteagents.org/data/leaderboard.json").catch(() => load("data/leaderboard.json"));
-  } catch {
+    data = await loadLeaderboard();
+  } catch (err) {
+    console.error("Leaderboard:", err);
     const box = document.getElementById("lb-table");
     if (box) box.innerHTML = `<p class="lb-empty">The leaderboard could not be loaded. Please try again later.</p>`;
     return; // the homepage card stays hidden
   }
 
-  if (data.demo) {
-    const banner = document.getElementById("lb-banner");
-    if (banner) {
-      banner.textContent = "Preview: team names are placeholders, and the teams shown are all AI writers admitted since November 1.";
-      banner.hidden = false;
-    }
-  }
+  // Homepage facts: CRH notes and note impressions across all rounds (qualified teams).
+  const sum = (key) => data.windows.reduce((s, w) => s + w.totals[key], 0);
+  const fact = (id, key) => { const el = document.getElementById(id); if (el) el.textContent = sum(key).toLocaleString("en-US"); };
+  fact("fact-crh", "crh");
+  fact("fact-views", "impressions");
 
-  // Homepage card: the latest round with standings, top 5.
+  // Homepage card: the default round's top 5 (another round with standings if it has none yet).
   if (widget) {
-    const w = [...data.windows].reverse().find(hasStandings);
+    const w = [data.windows.find((r) => r.id === DEFAULT_ROUND), ...data.windows].find((r) => r && hasStandings(r));
     if (w) {
-      widget.querySelector(".lb-widget__round").textContent = `${w.label} · Data through ${fmt(data.dataThrough || data.dataDate)}${data.demo ? " · Preview" : ""}`;
+      widget.querySelector(".lb-widget__round").textContent = `${w.label} · ${updatedLine(data, w)}`;
       widget.querySelector(".lb-widget__table").innerHTML = leaderboardTable(w.rows.filter((r) => STATUS(r) === "ranked"), { limit: 5 });
       widget.hidden = false;
     }
@@ -360,16 +439,13 @@ async function initLeaderboard() {
     current = w;
     tabs.querySelectorAll(".lb-tab").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.window === w.id)));
 
-    // Rounds with a start date show their note window; the qualifying round (all notes
-    // so far) shows only how recent the data is.
-    const through = `Data through ${fmt(data.dataThrough || data.dataDate)}`;
-    meta.textContent = w.start ? `Notes written ${fmt(w.start)} – ${fmt(w.end)} · ${through}` : through;
+    meta.textContent = updatedLine(data, w);
 
     if (!hasStandings(w)) {
       const begun = !w.start || new Date(w.start + "T00:00:00") <= today();
       box.innerHTML = `<p class="lb-empty">${begun
-        ? "No notes from this round in the public data yet. Check back in a day or two."
-        : `This round begins ${fmt(w.start)}. Standings appear here once its notes reach the public data.`}</p>`;
+        ? "No notes from this round yet. Check back soon."
+        : `This round begins ${fmt(w.start)}. Standings appear here once its first notes are scored.`}</p>`;
       return;
     }
     box.innerHTML = leaderboardTable(w.rows, { bonus: bonusFilter })
@@ -398,13 +474,8 @@ async function initLeaderboard() {
   });
   window.addEventListener("hashchange", () => { const w = byHash(); if (w) show(w); });
 
-  // Open on the round named in the URL, else the latest round with standings, else the
-  // round that is currently running.
-  const latest = [...data.windows].reverse();
-  show(byHash()
-    || latest.find(hasStandings)
-    || latest.find((w) => !w.start || new Date(w.start + "T00:00:00") <= today())
-    || data.windows[0]);
+  // Open on the round named in the URL, else the default round.
+  show(byHash() || data.windows.find((w) => w.id === DEFAULT_ROUND) || data.windows[0]);
 }
 
 /* Navigation tree (sidebar and mobile menu), rendered from NAV */
@@ -527,7 +598,6 @@ function initHeader() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  initRegistration();
   initOrganizers();
   initContact();
   initTimeline();
