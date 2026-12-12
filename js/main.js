@@ -281,13 +281,16 @@ function buildRound(round, teams, src, modified, aliases) {
    few minutes reaches a fresh copy. Browsers send such encodings unchanged. The first
    letter is always encoded so the plain, possibly stale, URL is never requested. */
 function freshUrl(file) {
-  const bucket = Math.floor(Date.now() / 300000); // a new spelling every 5 minutes
+  // A new spelling every minute: X republishes every 20 minutes or so, and a spelling
+  // first fetched just before a republish serves the older file until it rotates.
+  const bucket = Math.floor(Date.now() / 60000);
   const [name, ext] = file.split(".");
-  let bit = 0;
+  let bit = 0, first = true;
   const spelled = [...name].map((c) => {
     if (!/[a-z]/.test(c)) return c;
-    const encode = bit === 0 || (bucket >> bit) & 1;
-    bit++;
+    let encode = true;
+    if (first) first = false;          // the first letter is always encoded
+    else encode = (bucket >> bit++) & 1; // the rest follow the bucket's bits
     return encode ? "%" + c.charCodeAt(0).toString(16).toUpperCase() : c;
   }).join("");
   return `${LEADERBOARD_SOURCE}/${spelled}.${ext}`;
