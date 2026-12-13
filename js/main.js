@@ -55,6 +55,7 @@ const NAV = [
   {
     file: "announcements.html", label: "Announcements",
     sections: [
+      ["scoring-begins", "Scoring begins"],
       ["leaderboard-launch", "Leaderboard launch"],
       ["prize-threshold", "Prize threshold"],
       ["oauth2-migration", "Switch to OAuth 2.0"],
