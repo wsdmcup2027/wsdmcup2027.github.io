@@ -55,6 +55,7 @@ const NAV = [
   {
     file: "announcements.html", label: "Announcements",
     sections: [
+      ["honorary-mentions", "Honorable mentions"],
       ["scoring-begins", "Scoring begins"],
       ["leaderboard-launch", "Leaderboard launch"],
       ["prize-threshold", "Prize threshold"],
@@ -91,6 +92,8 @@ const NAV = [
       ["modify-agent", "Modifying your agent"],
       ["bonus-apis", "Bonus prizes and APIs"],
       ["qwen4-35b", "Qwen4-35B-A3B"],
+      ["closed-models-dev", "Closed models in development"],
+      ["scoring-weeks", "Scoring weeks"],
     ],
   },
   {
@@ -184,7 +187,7 @@ function initTimeline() {
    2. data/teams.csv, the team mapping committed in this repo and edited by hand:
       participant_id,name,bonus,qualified (bonus: active | total | none; qualified:
       yes | no). Only qualified teams are ranked; teams that have not qualified are
-      shown as "Not Yet Qualified" without alias or counts, even if a round file
+      shown as "Did Not Qualify" without alias or counts, even if a round file
       lists notes for them. Aliases come only from the round files (any of them). */
 const LEADERBOARD_SOURCE = "https://ton.twimg.com/birdwatch-public-data/wsdm2027"; // sends CORS headers; ton.x.com does not
 const TEAMS_CSV = "data/teams.csv";
@@ -367,7 +370,7 @@ function leaderboardTable(rows, { limit = rows.length, highlight = true, bonus =
       : "";
     const tags =
       (BONUS_LABEL[r.bonus] ? ` <span class="lb__bonus lb__bonus--${r.bonus}" title="Competing for the ${BONUS_LABEL[r.bonus]} bonus prize">${BONUS_LABEL[r.bonus]}</span>` : "") +
-      (status === "unqualified" ? ` <span class="lb__tag" title="This team did not qualify for the scoring round">Not Yet Qualified</span>` : "");
+      (status === "unqualified" ? ` <span class="lb__tag" title="This team did not qualify for the scoring round">Did Not Qualify</span>` : "");
     const classes = [
       highlight && status === "ranked" && rankOf.get(r) <= 3 && r.crh > 0 && "is-top",
       leaders.has(r) && "is-bonus-leader",
